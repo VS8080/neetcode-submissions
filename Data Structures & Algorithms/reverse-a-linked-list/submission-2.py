@@ -1,0 +1,20 @@
+# Definition for singly-linked list.
+class ListNode:
+     def __init__(self, val=0, next=None):
+         self.val = val
+         self.next = next
+# The recursive method
+
+class Solution:
+    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        if head is None or head.next is None:
+            h = head
+            return head
+        else:
+            newHead = self.reverseList(head.next)
+            curr = newHead
+            while curr.next is not None:
+                curr = curr.next
+            curr.next = head
+            head.next = None
+            return newHead
